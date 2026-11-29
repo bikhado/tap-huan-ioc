@@ -7,14 +7,17 @@
 <title>Khai thác dữ liệu và AI phục vụ điều hành cấp xã</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <script>
-  /* Tone xanh VNPT: ?tone=vnpt hoặc lựa chọn đã lưu; đặt sớm để màn tải cũng đúng tone. */
-  try{var t=new URLSearchParams(location.search).get('tone')||localStorage.getItem('ioc-deck-tone');if(t==='vnpt')document.documentElement.setAttribute('data-tone','vnpt');}catch(e){}
+  /* Tone xanh VNPT: ?tone=vnpt (nền sáng) hoặc ?tone=navy (nền tối) hoặc lựa chọn đã lưu; đặt sớm để màn tải cũng đúng tone. */
+  try{var t=new URLSearchParams(location.search).get('tone')||localStorage.getItem('ioc-deck-tone');if(t==='vnpt'||t==='navy')document.documentElement.setAttribute('data-tone',t);}catch(e){}
 </script>
 <style>
   html[data-tone="vnpt"] body{background:#e9f1f9!important}
+  html[data-tone="navy"] body{background:#001b30!important}
   html[data-tone="vnpt"] #deck-loading{background:#f4f8fc;color:#0b2540}
   html[data-tone="vnpt"] #deck-loading .deck-loading-ring{border-color:rgba(0,102,179,.18);border-top-color:#0066b3}
   html[data-tone="vnpt"] #deck-loading small{color:#33506d;opacity:1}
+  html[data-tone="navy"] #deck-loading{background:#001b30 radial-gradient(ellipse at top,#0a3f6b,#001b30 62%);color:#bfe8fb}
+  html[data-tone="navy"] #deck-loading .deck-loading-ring{border-color:rgba(76,194,242,.2);border-top-color:#4cc2f2}
 </style>
 </head>
 <body style="margin:0;background:#200b0e">
@@ -77,13 +80,65 @@
       --c-backdrop:linear-gradient(180deg,#f4f8fc,#e9f1f9);
     }
     html[data-tone="vnpt"] #ioc-demo-flow img.xa-card-icon{filter:drop-shadow(0 6px 10px rgba(11,37,64,.18))}
-    #ioc-demo-flow .slide-credit .tone-switch{position:absolute;left:0;display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 12px 0 8px;border:1px solid var(--c-line);border-radius:999px;background:transparent;color:var(--c-muted);font:inherit;font-size:13px;cursor:pointer}
-    #ioc-demo-flow .slide-credit .tone-switch:hover{color:var(--c-fg);border-color:var(--c-accent)}
-    #ioc-demo-flow .slide-credit .tone-switch:focus-visible{outline:2px solid var(--c-accent);outline-offset:2px}
-    #ioc-demo-flow .tone-switch .tone-dot{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
-    #ioc-demo-flow .tone-switch .tone-dot{background:linear-gradient(135deg,#0066b3 50%,#4cc2f2 50%)}
-    html[data-tone="vnpt"] #ioc-demo-flow .tone-switch .tone-dot{background:linear-gradient(135deg,#781c24 50%,#e6b63d 50%)}
-    @media (max-width:720px){#ioc-demo-flow .slide-credit .tone-switch{position:static}}
+    /* Tone xanh logo VNPT nền tối: cùng khuôn với tone đỏ – vàng, chỉ đổi 4 seed (xanh VNPT làm nền, xanh nhạt logo làm điểm nhấn). */
+    html[data-tone="navy"] #ioc-demo-flow{--ec-primary:#0066b3;--ec-accent:#4cc2f2;--ec-paper:#f2f8fd;--ec-ink:#04213a}
+    /* Nút tài khoản cạnh chấm chọn tone, mở hộp tra tài khoản IOC cấp xã. */
+    #ioc-demo-flow .slide-credit .footer-tools{position:absolute;left:0;display:inline-flex;align-items:center;gap:12px}
+    #ioc-demo-flow .slide-credit .footer-tools .tone-picker{position:static}
+    #ioc-demo-flow .footer-tools .footer-sep{width:1px;height:20px;background:var(--c-line)}
+    #ioc-demo-flow .account-btn{display:grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid var(--c-line);border-radius:50%;background:transparent;color:var(--c-muted);cursor:pointer}
+    #ioc-demo-flow .account-btn:hover{color:var(--c-fg);border-color:var(--c-accent)}
+    #ioc-demo-flow .account-btn:focus-visible{outline:2px solid var(--c-accent);outline-offset:3px}
+    @media (max-width:720px){#ioc-demo-flow .slide-credit .footer-tools{position:static}}
+    /* Hộp tài khoản: cột trái tìm và chọn đơn vị, cột phải là tài khoản của đơn vị đã chọn. */
+    #ioc-demo-flow .account-modal{box-sizing:border-box;width:min(1100px,calc(100vw - 32px));height:min(760px,calc(100vh - 32px));max-width:none;max-height:none;padding:24px 28px;border:1px solid var(--c-line);border-radius:20px;background:var(--c-bg);background-image:var(--c-backdrop);color:var(--c-fg);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+    #ioc-demo-flow .account-modal::backdrop{background:rgba(8,12,20,.72)}
+    #ioc-demo-flow .account-modal[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px}
+    #ioc-demo-flow .account-modal header{display:flex;align-items:flex-start;gap:12px}
+    #ioc-demo-flow .account-modal header div{flex:1;min-width:0}
+    #ioc-demo-flow .account-modal h2{margin:0;color:var(--c-accent-text);font-size:clamp(20px,2.4vw,28px)}
+    #ioc-demo-flow .account-body{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.4fr);gap:16px;min-height:0}
+    #ioc-demo-flow .account-units,#ioc-demo-flow .account-detail{display:flex;flex-direction:column;gap:10px;min-height:0;padding:14px;border:1px solid var(--c-line);border-radius:14px;background:var(--c-card)}
+    #ioc-demo-flow .account-search{box-sizing:border-box;width:100%;min-height:44px;padding:0 14px;border:1px solid var(--c-line);border-radius:10px;background:var(--c-surface-subtle);color:var(--c-fg);font:inherit;font-size:16px}
+    #ioc-demo-flow .account-search::placeholder{color:var(--c-muted);opacity:.85}
+    #ioc-demo-flow .account-search:focus{outline:2px solid var(--c-accent);outline-offset:1px}
+    #ioc-demo-flow .account-unit-list{flex:1;min-height:0;margin:0;padding:0;list-style:none;overflow:auto;display:grid;align-content:start;gap:4px}
+    #ioc-demo-flow .account-unit-list button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 12px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--c-fg);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+    #ioc-demo-flow .account-unit-list button span:first-child{flex:1;min-width:0}
+    #ioc-demo-flow .account-unit-list button:hover{background:var(--c-fill)}
+    #ioc-demo-flow .account-unit-list button[aria-pressed="true"]{border-color:var(--c-accent);background:var(--c-fill);font-weight:700}
+    #ioc-demo-flow .account-unit-list button:focus-visible{outline:2px solid var(--c-accent);outline-offset:-2px}
+    #ioc-demo-flow .account-count{flex:none;min-width:26px;padding:2px 8px;border-radius:999px;background:var(--c-surface-subtle);color:var(--c-muted);font-size:12px;font-weight:700;text-align:center}
+    #ioc-demo-flow .account-detail h3{margin:0;color:var(--c-accent-text);font-size:18px}
+    #ioc-demo-flow .account-list{flex:1;min-height:0;margin:0;padding:0;list-style:none;overflow:auto;display:grid;align-content:start;gap:8px}
+    #ioc-demo-flow .account-list li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--c-line);border-radius:12px;background:var(--c-surface-subtle)}
+    #ioc-demo-flow .account-list li div{flex:1;min-width:0}
+    #ioc-demo-flow .account-user{display:block;color:var(--c-fg);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(17px,1.8vw,21px);font-weight:700;overflow-wrap:anywhere}
+    #ioc-demo-flow .account-who{display:block;margin-top:2px;color:var(--c-muted);font-size:14px}
+    #ioc-demo-flow .account-copy{flex:none;min-height:36px;padding:0 12px;border:1px solid var(--c-line);border-radius:999px;background:transparent;color:var(--c-accent-text);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+    #ioc-demo-flow .account-copy:hover{border-color:var(--c-accent)}
+    #ioc-demo-flow .account-empty{margin:auto;color:var(--c-muted);text-align:center}
+    #ioc-demo-flow .account-pw{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;color:var(--c-muted);font-size:14px}
+    #ioc-demo-flow .account-pw label{color:var(--c-fg);font-weight:700}
+    #ioc-demo-flow .account-pw-input{box-sizing:border-box;width:min(280px,100%);min-height:38px;padding:0 12px;border:1px solid var(--c-line);border-radius:10px;background:var(--c-surface-subtle);color:var(--c-fg);font:inherit;font-size:15px}
+    #ioc-demo-flow .account-pw-input:focus{outline:2px solid var(--c-accent);outline-offset:1px}
+    #ioc-demo-flow .account-pass{display:block;margin-top:4px;color:var(--c-accent-text);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(15px,1.6vw,19px);font-weight:700;overflow-wrap:anywhere}
+    #ioc-demo-flow .account-actions{display:flex;flex:none;gap:6px}
+    #ioc-demo-flow .account-note{margin:0;color:var(--c-muted);font-size:14px}
+    @media (max-width:720px){
+      #ioc-demo-flow .account-modal{height:calc(100dvh - 24px);width:calc(100vw - 24px);padding:16px}
+      #ioc-demo-flow .account-body{grid-template-columns:1fr;grid-template-rows:minmax(150px,.8fr) minmax(0,1.2fr)}
+    }
+    /* Chọn tone: 3 chấm tròn ở chân trang (đỏ – vàng, xanh VNPT nền tối, xanh VNPT nền sáng); chấm đang chọn có viền sáng. */
+    #ioc-demo-flow .slide-credit .tone-picker{position:absolute;left:0;display:inline-flex;align-items:center;gap:10px}
+    #ioc-demo-flow .tone-picker button{width:22px;height:22px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.8);box-shadow:0 0 0 1px rgba(0,0,0,.3);cursor:pointer;transition:transform .15s ease}
+    #ioc-demo-flow .tone-picker button:hover{transform:scale(1.12)}
+    #ioc-demo-flow .tone-picker button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--c-bg),0 0 0 4px var(--c-accent)}
+    #ioc-demo-flow .tone-picker button:focus-visible{outline:2px solid var(--c-accent);outline-offset:4px}
+    #ioc-demo-flow .tone-picker [data-tone-pick="classic"]{background:linear-gradient(135deg,#781c24 50%,#e6b63d 50%)}
+    #ioc-demo-flow .tone-picker [data-tone-pick="navy"]{background:linear-gradient(135deg,#003a6b 50%,#4cc2f2 50%)}
+    #ioc-demo-flow .tone-picker [data-tone-pick="vnpt"]{background:linear-gradient(135deg,#ffffff 50%,#0066b3 50%)}
+    @media (max-width:720px){#ioc-demo-flow .slide-credit .tone-picker{position:static}}
     #ioc-demo-flow{box-sizing:border-box;max-width:1100px;margin-inline:auto;padding:calc(var(--c-fs)*1.5) calc(var(--c-fs)*1);background:var(--c-bg);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:var(--c-fs);line-height:1.55}
     #ioc-demo-flow *,#ioc-demo-flow *::before,#ioc-demo-flow *::after{box-sizing:border-box}
     #ioc-demo-flow h1,#ioc-demo-flow h2,#ioc-demo-flow h3,#ioc-demo-flow h4,#ioc-demo-flow p{margin:0}
@@ -662,12 +717,28 @@
 </section>
 
 <footer class="slide-credit">
-    <button type="button" class="tone-switch" aria-pressed="false"><span class="tone-dot" aria-hidden="true"></span><span class="tone-label">Tone xanh VNPT</span></button>
+    <div class="footer-tools"><div class="tone-picker" role="group" aria-label="Chọn tone màu"><button type="button" data-tone-pick="classic" aria-pressed="true" aria-label="Tone đỏ – vàng" title="Tone đỏ – vàng"></button><button type="button" data-tone-pick="navy" aria-pressed="false" aria-label="Tone xanh VNPT nền tối" title="Tone xanh VNPT nền tối"></button><button type="button" data-tone-pick="vnpt" aria-pressed="false" aria-label="Tone xanh VNPT nền sáng" title="Tone xanh VNPT nền sáng"></button></div><span class="footer-sep" aria-hidden="true"></span><button type="button" class="account-btn" aria-label="Tài khoản IOC cấp xã" title="Tài khoản IOC cấp xã"><svg viewBox="0 0 256 256" width="18" height="18" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" aria-hidden="true"><circle cx="128" cy="128" r="96"/><circle cx="128" cy="120" r="40"/><path d="M63.8 199.4a72 72 0 0 1 128.4 0"/></svg></button></div>
     <span class="slide-credit-text">© Sản phẩm thuộc bản quyền TTKDGP VNPT Quảng Ngãi - Tập đoàn Bưu chính Viễn thông Việt Nam</span>
     <span class="notes-flag">Đang hiện ghi chú · N để ẩn</span>
   </footer>
 </div>
 
+  <dialog class="account-modal" aria-labelledby="account-modal-title">
+    <header><div><h2 id="account-modal-title">Tài khoản IOC cấp xã</h2><p class="text-muted">Gõ tên xã, phường (hoặc họ tên) rồi chọn đơn vị để xem tên tài khoản đăng nhập.</p></div><button type="button" class="btn account-close">Đóng</button></header>
+    <div class="account-body">
+      <section class="account-units" aria-label="Đơn vị">
+        <input class="account-search" type="search" placeholder="Tìm xã, phường, họ tên hoặc tài khoản…" aria-label="Tìm xã, phường, họ tên hoặc tài khoản" autocomplete="off" spellcheck="false">
+        <ul class="account-unit-list"></ul>
+      </section>
+      <section class="account-detail" aria-live="polite"></section>
+    </div>
+    <div class="account-pw">
+      <label for="account-pw-input">Mật khẩu mặc định</label>
+      <input id="account-pw-input" class="account-pw-input" type="text" autocomplete="off" spellcheck="false" placeholder="Nhập để hiện kèm tài khoản">
+      <button type="button" class="account-copy account-pw-clear">Xoá</button>
+      <span>Nhập một lần trên máy chiếu, mật khẩu hiện ở từng tài khoản cho người học xem. Không ghi vào file slide.</span>
+    </div>
+  </dialog>
   <dialog class="xa-qr-modal" aria-labelledby="xa-qr-modal-title">
     <header><div><h2 id="xa-qr-modal-title">Xem slide và tài liệu hướng dẫn</h2><p>Quét mã bằng camera điện thoại hoặc Zalo, hoặc bấm vào mã để mở.</p></div><button type="button" class="xa-qr-modal-close">Đóng</button></header>
     <div class="xa-qr-modal-grid"></div>
@@ -696,19 +767,17 @@
   <script>
     (() => {
       const root=document.getElementById('ioc-demo-flow');
-      const toneBtn=root.querySelector('.tone-switch');
+      const toneBtns=[...root.querySelectorAll('[data-tone-pick]')];
       const applyTone=(tone)=>{
-        const vnpt=tone==='vnpt';
-        if(vnpt)document.documentElement.setAttribute('data-tone','vnpt');else document.documentElement.removeAttribute('data-tone');
-        toneBtn.setAttribute('aria-pressed',String(vnpt));
-        toneBtn.querySelector('.tone-label').textContent=vnpt?'Tone đỏ – vàng':'Tone xanh VNPT';
+        tone=tone==='vnpt'||tone==='navy'?tone:'classic';
+        if(tone==='classic')document.documentElement.removeAttribute('data-tone');else document.documentElement.setAttribute('data-tone',tone);
+        toneBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tonePick===tone)));
       };
       applyTone(document.documentElement.getAttribute('data-tone'));
-      toneBtn.addEventListener('click',()=>{
-        const next=document.documentElement.getAttribute('data-tone')==='vnpt'?'':'vnpt';
-        applyTone(next);
-        try{localStorage.setItem('ioc-deck-tone',next||'classic');}catch(e){}
-      });
+      toneBtns.forEach(b=>b.addEventListener('click',()=>{
+        applyTone(b.dataset.tonePick);
+        try{localStorage.setItem('ioc-deck-tone',b.dataset.tonePick);}catch(e){}
+      }));
       const stage=root.querySelector('.stage');
       function fit(){
         const w=root.clientWidth||innerWidth,h=root.clientHeight||innerHeight;
@@ -1041,5 +1110,79 @@
       else addEventListener('load', hideLoading);
     })();
   </script>
+<script>
+  /* Hộp tài khoản IOC cấp xã (danh sách cập nhật 29/11/2026): tìm không dấu theo tên đơn vị, họ tên, tài khoản. */
+  (() => {
+    const DATA=[{"u":"Phường Cẩm Thành","a":[["ioc.phuongcamthanh01","Đoàn Thị Như Tài","Chuyên viên Văn phòng HĐND và UBND phường"],["ioc.phuongcamthanh02","Trần Thị Ánh Đào","Chuyên viên Phòng Văn hoá-Xã hội phường Cẩm Thành"]]},{"u":"Phường Đức Phổ","a":[["ioc.phuongducpho01","Trần Kim Nguyệt","Nhân viên Phòng Văn hóa - Xã hội"],["ioc.phuongducpho02","Hoàng Hải","Phó Chủ tịch UBND phường"],["ioc.phuongducpho03","Nguyễn Thị Quý","Chánh Văn phòng HĐND và UBND"],["ioc.phuongducpho04","Huỳnh Thị Diễm Trinh","Trưởng phòng Tài chính, Công thương"],["ioc.phuongducpho05","Hà Thị Bình","Phó Trưởng phòng Văn hóa - Xã hội"],["ioc.phuongducpho06","Nguyễn Thị Bích Ly","Phó Trưởng phòng Xây dựng, Đô thị và Môi trường"],["ioc.phuongducpho07","Thái Nguyên Trung","Giám đốc Trung tâm Phục vụ hành chính công"]]},{"u":"Phường Nghĩa Lộ","a":[["ioc.phuongnghialo01","Trần Thường","Chuyên viên Văn phòng HĐND&UBND phường"]]},{"u":"Phường Sa Huỳnh","a":[["ioc.phuongsahuynh01","",""]]},{"u":"Phường Trà Câu","a":[["ioc.phuongtracau01","",""]]},{"u":"Phường Trương Quang Trọng","a":[["ioc.phuongtruongquangtrong01","Nguyễn Thị Thành","Chuyên viên Phòng Văn hóa - Xã hội"]]},{"u":"Xã An Phú","a":[["ioc.xaanphu01","Đinh Thị Hồng Ảnh","Chuyên viên Phòng Văn hóa - Xã hội"]]},{"u":"Xã Ba Dinh","a":[["ioc.xabadinh01","Trịnh Thị Xuyến","Phó Trưởng phòng Văn hóa - Xã hội"]]},{"u":"Xã Ba Động","a":[["ioc.xabadong01","Phạm Thị Sâm","Chuyên viên Phòng Văn hóa - Xã hội"]]},{"u":"Xã Ba Gia","a":[["ioc.xabagia01","Nguyễn Văn Hường","Phó Trưởng phòng Văn hóa - Xã hội"]]},{"u":"Xã Ba Tô","a":[["ioc.xabto01","",""]]},{"u":"Xã Ba Tơ","a":[["ioc.xabato01","Nguyễn Đình Nghĩa","Phòng Văn hóa - Xã hội"]]},{"u":"Xã Ba Vì","a":[["ioc.xabavi01","Phạm Văn Phú","Phó Trưởng phòng Văn hóa - Xã hội"]]},{"u":"Xã Ba Vinh","a":[["ioc.xabavinh01","Phạm Văn Đếch","Công chức Phòng Văn hóa - Xã hội"]]},{"u":"Xã Ba Xa","a":[["ioc.xabaxa01","Lê Cao Đỉnh","Phó Chủ tịch UBND xã"],["ioc.xabaxa02","Nguyễn Thuận Phát","Nhân viên hợp đồng Phòng Văn hóa – Xã hội"]]},{"u":"Xã Bình Chương","a":[["ioc.xabinhchuong01","Trịnh Thị Vân","Chuyên viên Phòng Văn hóa - Xã hội"]]},{"u":"Xã Bình Minh","a":[["ioc.xabinhminh01","Mai Thị Tuyết Linh","Chuyên viên Phòng Văn hóa - Xã hội"],["ioc.xabinhminh02","Nguyễn Thị Thuý","Phó phòng Văn hoá – Xã hội xã"],["ioc.xabinhminh03","Trịnh Thị Bích Sa","Chuyên viên Trung tâm Phục vụ hành chính công xã"],["ioc.xabinhminh04","Cao Xuân Vũ","Chuyên viên Phòng Kinh tế xã"],["ioc.xabinhminh05","Nguyễn Văn Tình","Viên chức Trung tâm Cung ứng dịch vụ công xã"],["ioc.xabinhminh06","Phan Tấn Trường","Văn phòng HĐND&UBND xã"]]},{"u":"Xã Bình Sơn","a":[["ioc.xabinhson01","Trịnh Thị Diệu","Chuyên viên Phòng Văn hóa - Xã hội"],["ioc.xabinhson02","Nguyễn Viết Việt","Chuyên viên Văn phòng HĐND&UBND xã"],["ioc.xabinhson03","Nguyễn Thị Tố Nhi","Chuyên viên Phòng Tài chính, Công thương"],["ioc.xabinhson04","Tô Thị Hồng Nga","Chuyên viên Phòng Xây dựng, Nông nghiệp và Môi trường"],["ioc.xabinhson05","Võ Cường","Chuyên viên Trung tâm Phục vụ hành chính công xã"],["ioc.xabinhson06","(Chưa có thông tin người sử dụng)",""]]},{"u":"Xã Cà Đam","a":[["ioc.xacadam01","",""]]},{"u":"Xã Đặng Thùy Trâm","a":[["ioc.xadangthuytram01","Cao Thanh Thuận","PCT UBND xã Đặng Thùy Trâm"],["ioc.xadangthuytram02","Phạm Văn Ôn","Công chức Phòng VHXH xã Đặng Thùy Trâm"]]},{"u":"Xã Đình Cương","a":[["ioc.xadinhcuong01","Nguyễn Thị Thu Hà","Phó Trưởng phòng Văn hóa - Xã hội"]]},{"u":"Xã Đông Sơn","a":[["ioc.xadongson01","Trương Văn Minh","Phó Chánh Văn phòng HĐND&UBND xã"],["ioc.xadongson02","Võ Thị Tường Vi","Chuyên viên Phòng Văn hoá – Xã hội xã"],["ioc.xadongson03","Nguyễn Huỳnh Trung Anh","Chuyên viên Trung tâm Phục vụ hành chính công xã"],["ioc.xadongson04","Võ Thị Nhạn","Chuyên viên Phòng Kinh tế xã"],["ioc.xadongson05","Phạm Phú Đạt","Viên chức Trung tâm Cung ứng dịch vụ công xã"],["ioc.xadongson06","Trần Thị Quý Hảo","Văn phòng HĐND&UBND xã"]]},{"u":"Xã Đông Trà Bồng","a":[["ioc.xadongtrabong01","",""]]},{"u":"Xã Khánh Cường","a":[["ioc.xakhanhcuong01","Nguyễn Thị Hồng Nhung","Chuyên viên Văn phòng HĐND và UBND xã"]]},{"u":"Xã Lân Phong","a":[["ioc.xalanphong01","Võ Thị Xuân Nhựt","Chuyên viên Phòng Văn hóa - Xã hội"],["ioc.xalanphong02","Phan Rô Pin","Chuyên viên Văn phòng HĐND&UBND"],["ioc.xalanphong03","Nguyễn Lượng","Chuyên viên Phòng XD-NN-MT"],["ioc.xalanphong04","Nguyễn Tấn Hiển","Nhân viên Phòng Tài chính – Công thương"],["ioc.xalanphong05","Phạm Thị Nhất Trinh","Quyền Giám đốc Trung tâm Phục vụ HCC"],["ioc.xalanphong06","Nguyễn Thị Thu Sương","Viên chức Trung tâm cung ứng dịch vụ công"]]},{"u":"Xã Long Phụng","a":[["ioc.xalongphung01","",""]]},{"u":"Xã Minh Long","a":[["ioc.xaminhlong01","Nguyễn Thị Minh Diễn","Phòng Văn hóa - Xã hội"]]},{"u":"Xã Mỏ Cày","a":[["ioc.xamocay01","",""]]},{"u":"Xã Mộ Đức","a":[["ioc.xamoduc01","Phạm Hữu Nhật","Nhân viên Phòng Văn hóa - Xã hội"],["ioc.xamoduc02","Phạm Ngọc Tư","Phó Chủ Tịch"],["ioc.xamoduc03","Phạm Như Mây","Phó Chánh văn phòng"]]},{"u":"Xã Nghĩa Giang","a":[["ioc.xanghiagiang01","",""]]},{"u":"Xã Nghĩa Hành","a":[["ioc.xanghiahanh01","Nguyễn Đình Trinh","Chuyên viên CĐS, Phòng Văn hóa - Xã hội"],["ioc.xanghiahanh02","Nguyễn Ngọc Tuấn","Chủ tịch UBND xã"],["ioc.xanghiahanh03","Vũ Thị Kim Loan","Phó Chủ tịch UBND xã"],["ioc.xanghiahanh04","Đào Thị Bích Diễm","Trưởng Phòng VHXH"]]},{"u":"Xã Nguyễn Nghiêm","a":[["ioc.xanguyennghiem01","Phan Quang Bình","Phó Trưởng phòng Văn hóa - Xã hội"]]},{"u":"Xã Phước Giang","a":[["ioc.xaphuocgiang01","Võ Thế Duy","Phó Trưởng phòng Văn hóa - Xã hội"]]},{"u":"Xã Sơn Hà","a":[["ioc.xasonha01","",""]]},{"u":"Xã Sơn Hạ","a":[["ioc.xasha01","Lê Như Hổ","Phó Giám đốc Trung tâm Phục vụ hành chính công xã"],["ioc.xasha02","Nguyễn Khánh Vũ","Trưởng phòng Văn hóa - Xã hội"],["ioc.xasha03","Võ Thế Vang","Phó Trưởng phòng Văn hóa - Xã hội"],["ioc.xasha04","Nguyễn Thị Thúy Viên","Chánh Văn phòng HĐND và UBND xã"],["ioc.xasha05","Lê Công Nhân","Trưởng phòng Kinh tế"],["ioc.xasha06","Lê Thị Phương Thảo","Phó Giám đốc Trung tâm Cung ứng Dịch vụ công"]]},{"u":"Xã Sơn Kỳ","a":[["ioc.xasonky01","Đinh Văn Phú","Trưởng phòng Văn hóa - Xã hội"],["ioc.xasonky02","Trần Đình Trân","Chủ tịch UBND xã"],["ioc.xasonky03","Đặng Văn Minh","Giám Đốc TT Phục vụ HCC"],["ioc.xasonky04","Phan Văn Quảng","Chánh Văn phòng HĐND&UBND"],["ioc.xasonky05","Nguyễn Ích Long","Trưởng phòng Phòng Kinh tế"]]},{"u":"Xã Sơn Linh","a":[["ioc.xasonlinh01","Đinh Hà Rút","Nhân viên Phòng Văn hóa - Xã hội"],["ioc.xasonlinh02","Võ Xuân Thanh","Phó Chủ tịch UBND xã"],["ioc.xasonlinh03","Đinh Thị Trường","Phó Giám Đốc TT Phục vụ HCC"],["ioc.xasonlinh04","Đinh Văn Việt","Công chức Văn phòng HĐND&UBND"],["ioc.xasonlinh05","Hồ Bách Đạt","Chuyên viên Phòng Kinh tế"]]},{"u":"Xã Sơn Mai","a":[["ioc.xasonmai01","",""]]},{"u":"Xã Sơn Tây","a":[["ioc.xasontay01","Nguyễn Văn Diệu","Giám đốc Trung tâm Phục vụ hành chính công xã"]]},{"u":"Xã Sơn Tây Hạ","a":[["ioc.xasontayha01","Bùi Văn Độ","Chuyên viên Văn phòng HĐND&UBND xã"],["ioc.xasontayha02","Nguyễn Văn Trí","PCT UBND xã"]]},{"u":"Xã Sơn Tây Thượng","a":[["ioc.xasontaythuong01","",""]]},{"u":"Xã Sơn Thủy","a":[["ioc.xasonthuy01","Lê Hữu Phước","Nhân viên Phòng Văn hóa - Xã hội"]]},{"u":"Xã Sơn Tịnh","a":[["ioc.xasontinh01","Dương Thị Hòa Lý","Chuyên viên Phòng Văn hóa - Xã hội"]]},{"u":"Xã Tây Trà","a":[["ioc.xataytra01","Phạm Hùng Thanh","Trưởng phòng Văn hóa - Xã hội"],["ioc.xataytra02","Hồ Phúc Long","Chánh Văn phòng HĐND&UBN D"],["ioc.xataytra03","Hồ Văn Hùng","Trưởng phòng Kinh tế xã"],["ioc.xataytra04","Hồ Viết Diệp","Phó Giám đốc Trung tâm Hành Chính công xã"],["ioc.xataytra05","Đinh Anh Tuấn","Chuyên viên Phòng VH-XH"]]},{"u":"Xã Tây Trà Bồng","a":[["ioc.xataytrabong01","Võ Văn Trung","Chuyên viên Phòng Văn hóa - Xã hội"],["ioc.xataytrabong02","Nguyễn Triệu Vỹ","Phó Chánh Văn phòng HĐND và UBND xã"],["ioc.xataytrabong03","Trần Văn Bằng","Phó Trưởng Phòng Kinh tế xã"],["ioc.xataytrabong04","Huỳnh Thị Thanh Thúy","Giám đốc Trung tâm PVHCC"]]},{"u":"Xã Thanh Bồng","a":[["ioc.xathanhbong01","",""]]},{"u":"Xã Thiện Tín","a":[["ioc.xathientin01","",""]]},{"u":"Xã Thọ Phong","a":[["ioc.xathophong01","Lê Đình Đông","PCT Thường trực UBND xã"],["ioc.xathophong02","Đỗ Hồng Long","Trưởng phòng Văn hóa - Xã hội xã"],["ioc.xathophong03","Nguyễn Thị Thùy Dung","Chuyên viên Phòng Văn hóa - Xã hội xã"]]},{"u":"Xã Tịnh Khê","a":[["ioc.xatinhkhe01","Trương Thị Hồng Gấm","Chuyên viên Phòng Văn hóa - Xã hội"],["ioc.xatinhkhe02","Nguyễn Thị Thu Thanh","Chuyên viên Văn phòng HĐND&UBND"],["ioc.xatinhkhe03","Phạm Thị Hoà","Chuyên viên Phòng XD-NN-MT"],["ioc.xatinhkhe04","Trần Thị Minh Xuân","Nhân viên Phòng Tài chính – Công thương"],["ioc.xatinhkhe05","Phạm Thị Hồng","Phó Giám đốc Trung tâm Phục vụ HCC"],["ioc.xatinhkhe06","Bùi Thị Thanh Trà","Viên chức Trung tâm cung ứng dịch vụ công"]]},{"u":"Xã Trà Bồng","a":[["ioc.xatrabong01","Nguyễn Duy Ka","Chuyên viên Phòng Văn hóa - Xã hội"],["ioc.xatrabong02","Trần Minh Hồng","Chuyên viên Văn phòng HĐND và UBND xã"]]},{"u":"Xã Trà Giang","a":[["ioc.xatragiang01","Nguyễn Văn Cảm","Công chức Văn phòng HĐND và UBND xã"],["ioc.xatragiang02","Võ Đình Hưng","Chủ tịch UBND xã"]]},{"u":"Xã Trường Giang","a":[["ioc.xatruonggiang01","Phạm Hồng Thắm","Phó Trưởng phòng Văn hóa - Xã hội"],["ioc.xatruonggiang02","Trần Đại Dương","Chủ tịch UBND xã"],["ioc.xatruonggiang03","Lê Thị Mỹ Hiệp","Phó Chủ tịch UBND xã"],["ioc.xatruonggiang04","Phạm Hồng Sơn","Phó Chủ tịch UBND xã"],["ioc.xatruonggiang05","Từ Tiến Tài","Chánh Văn phòng HĐND&UBND"],["ioc.xatruonggiang06","Phạm Thanh Nhàn","Trưởng phòng Kinh tế"],["ioc.xatruonggiang07","Nguyễn Phương Triều","Trưởng phòng VH-XH"],["ioc.xatruonggiang08","Nguyễn Đông Viên","Giám đốc Trung tâm PVHCC"],["ioc.xatruonggiang09","Dương Ngọc Duy","PGĐ TT Cung ứng DVC"],["ioc.xatruonggiang10","Tô Nhi A","Chuyên viên Phòng VH-XH"]]},{"u":"Xã Tư Nghĩa","a":[["ioc.xatunghia01","Võ Duy Nhật Bảo","Chánh Văn phòng HĐND và UBND xã"],["ioc.xatunghia02","Trịnh Thị Minh Hằng","Phó Giám đốc TT Phục vụ hành chính công xã"],["ioc.xatunghia03","Trần Thị Diệu Hiền","Chuyên viên Văn phòng HĐND và UBND xã"],["ioc.xatunghia04","Huỳnh Thị Ngọc Nga","Chuyên viên Phòng Văn hóa – Xã hội"],["ioc.xatunghia05","Nguyễn Thị Thanh Tâm","Chuyên viên Phòng Tài chính, Công thương"],["ioc.xatunghia06","Vũ Thị Thanh","Chuyên viên Phòng Xây dựng, Nông nghiệp và Môi trường"],["ioc.xatunghia07","Phạm Thị Kiều Quyên","Viên chức TT Cung ứng dịch vụ công xã"]]},{"u":"Xã Vạn Tường","a":[["ioc.xavantuong01","Bùi Ngọc Anh","Phòng Văn hóa - Xã hội"],["ioc.xavantuong02","Dương Thị Kim Liên","Công chức Phòng Văn hóa - Xã hội"],["ioc.xavantuong03","Phạm Thị Tuyết Sương","Công chức Phòng Văn hóa - Xã hội"],["ioc.xavantuong04","Phan Tấn Quý","Phó Giám đốcTrung tâm Phục vụ HCC"],["ioc.xavantuong05","Huỳnh Thị Thu Thi","Chuyên viên TTPVHCC"],["ioc.xavantuong06","Phù Trung Dũng","Công chức VP. HĐND&UBND"],["ioc.xavantuong07","Lê Quốc Hanh","Chuyên viên Phòng Kinh tế"],["ioc.xavantuong08","Phạm Quang Sang","Chuyên viên Trung tâm Cung ứng dịch vụ công"],["ioc.xavantuong09","(Chưa có thông tin người sử dụng)",""]]},{"u":"Xã Vệ Giang","a":[["ioc.xavegiang01","Võ Duy Lãnh","Công chức Phòng Văn hóa - Xã hội"],["ioc.xavegiang02","Đoàn Việt Vân","Chủ tịch UBND xã Vệ Giang"],["ioc.xavegiang03","Nguyễn Văn Ba","Phó Chủ tịch UBND xã Vệ Giang"],["ioc.xavegiang04","Huỳnh Thị Phương Thu","Phó Chủ tịch UBND xã Vệ Giang"],["ioc.xavegiang05","Lê Thanh Hoài Bảo","Phó Chánh Văn phòng HĐND và UBND xã"],["ioc.xavegiang06","Phan Văn Lực","Cán bộ, Tổ tổng hợp Công an xã Vệ Giang"],["ioc.xavegiang07","Dương Quang Nghiệp","Chuyên viên, Văn phòng HĐND và UBND xã"],["ioc.xavegiang08","Phan Bảo Doãn","Chuyên viên Phòng Kinh tế"],["ioc.xavegiang09","Nguyễn Thị Bích Ngọc","Chuyên viên Trung tâm Phục vụ HCC"],["ioc.xavegiang10","Hoàng Kiều Anh Tú","Viên chức Trung tâm Cung ứng DVC"]]},{"u":"Đặc khu Lý Sơn","a":[["ioc.dackhulyson01","Trần Văn Trung","Chuyên viên Phòng Văn hóa - Xã hội"],["ioc.dackhulyson02","Phạm Văn Vương","Trung tâm Phục vụ hành chính công"],["ioc.dackhulyson03","Ngô Thị Ái Nương","Phòng Kinh tế"],["ioc.dackhulyson04","Nguyễn Văn Hiệp","Văn phòng HĐND&UBND"]]}];
+    const root=document.getElementById('ioc-demo-flow');
+    const modal=root.querySelector('.account-modal');
+    const search=modal.querySelector('.account-search');
+    const list=modal.querySelector('.account-unit-list');
+    const detail=modal.querySelector('.account-detail');
+    const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
+    const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
+    let current=null;
+    // Mật khẩu mặc định do người trình chiếu tự nhập (lưu ở trình duyệt máy đó, không nằm trong slide), hiện ở từng tài khoản.
+    const PW_KEY='ioc-deck-commune-pw';
+    const pwInput=modal.querySelector('.account-pw-input');
+    let pw='';try{pw=localStorage.getItem(PW_KEY)||'';}catch(e){}
+    pwInput.value=pw;
+    const copy=(text,btn)=>{
+      const label=btn.dataset.label||(btn.dataset.label=btn.textContent);
+      const done=()=>{btn.textContent='Đã chép';setTimeout(()=>{btn.textContent=label;},1400);};
+      const fallback=()=>{const t=el('textarea');t.value=text;modal.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){}t.remove();};
+      if(navigator.clipboard)navigator.clipboard.writeText(text).then(done,fallback);else fallback();
+    };
+    function showUnit(group,query){
+      current=group;
+      list.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b._group===group)));
+      detail.replaceChildren();
+      if(!group){detail.appendChild(el('p','account-empty','Chọn một đơn vị ở bên trái.'));return;}
+      detail.appendChild(el('h3','',group.u));
+      const q=fold(query);
+      const rows=group.a.filter(a=>!q||fold(group.u).includes(q)||fold(a[0]+' '+a[1]).includes(q));
+      const ul=el('ul','account-list');
+      (rows.length?rows:group.a).forEach(([user,name,title])=>{
+        const li=el('li'),box=el('div');
+        box.appendChild(el('span','account-user',user));
+        const who=[name,title].filter(Boolean).join(' · ');
+        if(who)box.appendChild(el('span','account-who',who));
+        if(pw)box.appendChild(el('span','account-pass','Mật khẩu: '+pw));
+        const btn=el('button','account-copy','Chép');btn.type='button';btn.setAttribute('aria-label','Chép tài khoản '+user);
+        btn.addEventListener('click',()=>copy(user,btn));
+        const actions=el('div','account-actions');actions.appendChild(btn);
+        if(pw){const pwBtn=el('button','account-copy','Chép MK');pwBtn.type='button';pwBtn.setAttribute('aria-label','Chép mật khẩu mặc định');pwBtn.addEventListener('click',()=>copy(pw,pwBtn));actions.appendChild(pwBtn);}
+        li.append(box,actions);ul.appendChild(li);
+      });
+      detail.appendChild(ul);
+    }
+    function render(){
+      const q=fold(search.value.trim());
+      list.replaceChildren();
+      const hits=DATA.filter(g=>!q||fold(g.u).includes(q)||g.a.some(a=>fold(a[0]+' '+a[1]).includes(q)));
+      hits.forEach(g=>{
+        const li=el('li'),b=el('button');b.type='button';b._group=g;
+        b.append(el('span','',g.u),el('span','account-count',String(g.a.length)));
+        b.setAttribute('aria-pressed',String(g===current));
+        b.addEventListener('click',()=>showUnit(g,search.value.trim()));
+        li.appendChild(b);list.appendChild(li);
+      });
+      if(!hits.length){list.appendChild(el('li','account-empty','Không thấy đơn vị phù hợp.'));showUnit(null);return;}
+      if(q&&(hits.length===1||!hits.includes(current)))showUnit(hits[0],search.value.trim());
+      else if(current)showUnit(current,search.value.trim());
+      else showUnit(null);
+    }
+    search.addEventListener('input',render);
+    const setPw=value=>{const had=!!pw;pw=value;try{pw?localStorage.setItem(PW_KEY,pw):localStorage.removeItem(PW_KEY);}catch(e){}if(current)showUnit(current,search.value.trim());};
+    pwInput.addEventListener('input',()=>setPw(pwInput.value));
+    modal.querySelector('.account-pw-clear').addEventListener('click',()=>{pwInput.value='';setPw('');pwInput.focus();});
+    search.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=list.querySelector('button');if(b)b.click();}});
+    // Phím trong hộp không lật slide; Esc đóng hộp ngay (ô tìm kiếm không nuốt mất phím Esc).
+    modal.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();modal.close();return;}e.stopPropagation();});
+    modal.querySelector('.account-close').addEventListener('click',()=>modal.close());
+    modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});
+    root.querySelector('.account-btn').addEventListener('click',()=>{render();modal.showModal();search.focus();search.select();});
+  })();
+</script>
 </body>
 </html>
