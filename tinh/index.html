@@ -61,6 +61,53 @@
     }
     /* Tone xanh logo VNPT nền tối: cùng khuôn với tone đỏ – vàng, chỉ đổi 4 seed (xanh VNPT làm nền, xanh nhạt logo làm điểm nhấn). */
     html[data-tone="navy"] #ioc-demo-flow{--ec-primary:#0066b3;--ec-accent:#4cc2f2;--ec-paper:#f2f8fd;--ec-ink:#04213a}
+    /* Nút tài khoản cạnh chấm chọn tone, mở hộp tra tài khoản IOC cấp tỉnh. */
+    #ioc-demo-flow .slide-credit .footer-tools{position:absolute;left:0;display:inline-flex;align-items:center;gap:12px}
+    #ioc-demo-flow .slide-credit .footer-tools .tone-picker{position:static}
+    #ioc-demo-flow .footer-tools .footer-sep{width:1px;height:20px;background:var(--c-line)}
+    #ioc-demo-flow .account-btn{display:grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid var(--c-line);border-radius:50%;background:transparent;color:var(--c-muted);cursor:pointer}
+    #ioc-demo-flow .account-btn:hover{color:var(--c-fg);border-color:var(--c-accent)}
+    #ioc-demo-flow .account-btn:focus-visible{outline:2px solid var(--c-accent);outline-offset:3px}
+    @media (max-width:720px){#ioc-demo-flow .slide-credit .footer-tools{position:static}}
+    /* Hộp tài khoản: cột trái tìm và chọn đơn vị, cột phải là tài khoản của đơn vị đã chọn. */
+    #ioc-demo-flow .account-modal{box-sizing:border-box;width:min(1100px,calc(100vw - 32px));height:min(760px,calc(100vh - 32px));max-width:none;max-height:none;padding:24px 28px;border:1px solid var(--c-line);border-radius:20px;background:var(--c-bg);background-image:var(--c-backdrop);color:var(--c-fg);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+    #ioc-demo-flow .account-modal::backdrop{background:rgba(8,12,20,.72)}
+    #ioc-demo-flow .account-modal[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px}
+    #ioc-demo-flow .account-modal header{display:flex;align-items:flex-start;gap:12px}
+    #ioc-demo-flow .account-modal header div{flex:1;min-width:0}
+    #ioc-demo-flow .account-modal h2{margin:0;color:var(--c-accent-text);font-size:clamp(20px,2.4vw,28px)}
+    #ioc-demo-flow .account-body{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.4fr);gap:16px;min-height:0}
+    #ioc-demo-flow .account-units,#ioc-demo-flow .account-detail{display:flex;flex-direction:column;gap:10px;min-height:0;padding:14px;border:1px solid var(--c-line);border-radius:14px;background:var(--c-card)}
+    #ioc-demo-flow .account-search{box-sizing:border-box;width:100%;min-height:44px;padding:0 14px;border:1px solid var(--c-line);border-radius:10px;background:var(--c-surface-subtle);color:var(--c-fg);font:inherit;font-size:16px}
+    #ioc-demo-flow .account-search::placeholder{color:var(--c-muted);opacity:.85}
+    #ioc-demo-flow .account-search:focus{outline:2px solid var(--c-accent);outline-offset:1px}
+    #ioc-demo-flow .account-unit-list{flex:1;min-height:0;margin:0;padding:0;list-style:none;overflow:auto;display:grid;align-content:start;gap:4px}
+    #ioc-demo-flow .account-unit-list button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 12px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--c-fg);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+    #ioc-demo-flow .account-unit-list button span:first-child{flex:1;min-width:0}
+    #ioc-demo-flow .account-unit-list button:hover{background:var(--c-fill)}
+    #ioc-demo-flow .account-unit-list button[aria-pressed="true"]{border-color:var(--c-accent);background:var(--c-fill);font-weight:700}
+    #ioc-demo-flow .account-unit-list button:focus-visible{outline:2px solid var(--c-accent);outline-offset:-2px}
+    #ioc-demo-flow .account-count{flex:none;min-width:26px;padding:2px 8px;border-radius:999px;background:var(--c-surface-subtle);color:var(--c-muted);font-size:12px;font-weight:700;text-align:center}
+    #ioc-demo-flow .account-detail h3{margin:0;color:var(--c-accent-text);font-size:18px}
+    #ioc-demo-flow .account-list{flex:1;min-height:0;margin:0;padding:0;list-style:none;overflow:auto;display:grid;align-content:start;gap:8px}
+    #ioc-demo-flow .account-list li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--c-line);border-radius:12px;background:var(--c-surface-subtle)}
+    #ioc-demo-flow .account-list li div{flex:1;min-width:0}
+    #ioc-demo-flow .account-user{display:block;color:var(--c-fg);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(17px,1.8vw,21px);font-weight:700;overflow-wrap:anywhere}
+    #ioc-demo-flow .account-who{display:block;margin-top:2px;color:var(--c-muted);font-size:14px}
+    #ioc-demo-flow .account-copy{flex:none;min-height:36px;padding:0 12px;border:1px solid var(--c-line);border-radius:999px;background:transparent;color:var(--c-accent-text);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+    #ioc-demo-flow .account-copy:hover{border-color:var(--c-accent)}
+    #ioc-demo-flow .account-empty{margin:auto;color:var(--c-muted);text-align:center}
+    #ioc-demo-flow .account-pw{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;color:var(--c-muted);font-size:14px}
+    #ioc-demo-flow .account-pw label{color:var(--c-fg);font-weight:700}
+    #ioc-demo-flow .account-pw-input{box-sizing:border-box;width:min(280px,100%);min-height:38px;padding:0 12px;border:1px solid var(--c-line);border-radius:10px;background:var(--c-surface-subtle);color:var(--c-fg);font:inherit;font-size:15px}
+    #ioc-demo-flow .account-pw-input:focus{outline:2px solid var(--c-accent);outline-offset:1px}
+    #ioc-demo-flow .account-pass{display:block;margin-top:4px;color:var(--c-accent-text);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(15px,1.6vw,19px);font-weight:700;overflow-wrap:anywhere}
+    #ioc-demo-flow .account-actions{display:flex;flex:none;gap:6px}
+    #ioc-demo-flow .account-note{margin:0;color:var(--c-muted);font-size:14px}
+    @media (max-width:720px){
+      #ioc-demo-flow .account-modal{height:calc(100dvh - 24px);width:calc(100vw - 24px);padding:16px}
+      #ioc-demo-flow .account-body{grid-template-columns:1fr;grid-template-rows:minmax(150px,.8fr) minmax(0,1.2fr)}
+    }
     /* Chọn tone: 3 chấm tròn ở chân trang (đỏ – vàng, xanh VNPT nền tối, xanh VNPT nền sáng); chấm đang chọn có viền sáng. */
     #ioc-demo-flow .slide-credit .tone-picker{position:absolute;left:0;display:inline-flex;align-items:center;gap:10px}
     #ioc-demo-flow .tone-picker button{width:22px;height:22px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.8);box-shadow:0 0 0 1px rgba(0,0,0,.3);cursor:pointer;transition:transform .15s ease}
@@ -809,6 +856,22 @@
     </div>
   </section>
 
+  <dialog class="account-modal" aria-labelledby="account-modal-title">
+    <header><div><h2 id="account-modal-title">Tài khoản IOC cấp tỉnh</h2><p class="text-muted">Gõ tên đơn vị (hoặc họ tên) rồi chọn đơn vị để xem tên tài khoản đăng nhập.</p></div><button type="button" class="btn account-close">Đóng</button></header>
+    <div class="account-body">
+      <section class="account-units" aria-label="Đơn vị">
+        <input class="account-search" type="search" placeholder="Tìm đơn vị, họ tên hoặc tài khoản…" aria-label="Tìm đơn vị, họ tên hoặc tài khoản" autocomplete="off" spellcheck="false">
+        <ul class="account-unit-list"></ul>
+      </section>
+      <section class="account-detail" aria-live="polite"></section>
+    </div>
+    <div class="account-pw">
+      <label for="account-pw-input">Mật khẩu mặc định</label>
+      <input id="account-pw-input" class="account-pw-input" type="text" autocomplete="off" spellcheck="false" placeholder="Nhập để hiện kèm tài khoản">
+      <button type="button" class="account-copy account-pw-clear">Xoá</button>
+      <span>Nhập một lần trên máy chiếu, mật khẩu hiện ở từng tài khoản cho người học xem. Không ghi vào file slide.</span>
+    </div>
+  </dialog>
   <dialog class="qr-modal" aria-labelledby="qr-modal-title">
     <button type="button" class="btn qr-modal-close">Đóng</button>
     <div>
@@ -862,7 +925,7 @@
   </dialog>
 
   <footer class="slide-credit">
-    <div class="footer-tools"><div class="tone-picker" role="group" aria-label="Chọn tone màu"><button type="button" data-tone-pick="classic" aria-pressed="true" aria-label="Tone đỏ – vàng" title="Tone đỏ – vàng"></button><button type="button" data-tone-pick="navy" aria-pressed="false" aria-label="Tone xanh VNPT nền tối" title="Tone xanh VNPT nền tối"></button><button type="button" data-tone-pick="vnpt" aria-pressed="false" aria-label="Tone xanh VNPT nền sáng" title="Tone xanh VNPT nền sáng"></button></div></div>
+    <div class="footer-tools"><div class="tone-picker" role="group" aria-label="Chọn tone màu"><button type="button" data-tone-pick="classic" aria-pressed="true" aria-label="Tone đỏ – vàng" title="Tone đỏ – vàng"></button><button type="button" data-tone-pick="navy" aria-pressed="false" aria-label="Tone xanh VNPT nền tối" title="Tone xanh VNPT nền tối"></button><button type="button" data-tone-pick="vnpt" aria-pressed="false" aria-label="Tone xanh VNPT nền sáng" title="Tone xanh VNPT nền sáng"></button></div><span class="footer-sep" aria-hidden="true"></span><button type="button" class="account-btn" aria-label="Tài khoản IOC cấp tỉnh" title="Tài khoản IOC cấp tỉnh"><svg viewBox="0 0 256 256" width="18" height="18" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" aria-hidden="true"><circle cx="128" cy="128" r="96"/><circle cx="128" cy="120" r="40"/><path d="M63.8 199.4a72 72 0 0 1 128.4 0"/></svg></button></div>
     <span class="slide-credit-text">© Sản phẩm thuộc bản quyền TTKDGP VNPT Quảng Ngãi - Tập đoàn Bưu chính Viễn thông Việt Nam</span>
     <span class="notes-flag">Đang hiện ghi chú · N để ẩn</span>
   </footer>
@@ -1011,7 +1074,7 @@
       // Chuyển slide bằng bàn phím ở bất kỳ đâu trên trang (cả bút trình chiếu gửi PageUp/PageDown).
       document.addEventListener('keydown',e=>{
         if(e.altKey||e.ctrlKey||e.metaKey)return;
-        if(viewer.open||root.querySelector('.qr-modal[open]'))return;
+        if(viewer.open||root.querySelector('.qr-modal[open],.account-modal[open]'))return;
         const t=e.target;
         if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
         const i=panels.indexOf(state.panel);
@@ -1212,5 +1275,79 @@
   </script>
 </div>
 
+<script>
+  /* Hộp tài khoản IOC cấp tỉnh (danh sách cập nhật 29/11/2026): tìm không dấu theo tên đơn vị, họ tên, tài khoản. */
+  (() => {
+    const DATA=[{"u":"Văn phòng Tỉnh ủy","a":[["ioc.vptu01","",""]]},{"u":"Văn phòng Đoàn ĐBQH&HĐND tỉnh","a":[["ioc.vpddbqh-hdnd01","",""]]},{"u":"Văn phòng UBND tỉnh","a":[["ioc.vpubndtinh01","",""]]},{"u":"Ban Quản lý Khu kinh tế Dung Quất và các Khu công nghiệp Quảng Ngãi","a":[["ioc.bqlkktdungquat01","Võ Thi Thơ","Phụ trách CNTT - Văn phòng Ban"],["ioc.bqlkktdungquat02","Hồ Quốc Vũ","Chuyên viên - Phòng Kế hoạch - Tổng hợp"],["ioc.bqlkktdungquat03","Lương Thị Hạ Trang","Chuyên viên - Phòng Kế hoạch - Tổng hợp"],["ioc.bqlkktdungquat04","Trương Thanh Tân","Chuyên viên - Phòng Quản lý Doanh nghiệp"],["ioc.bqlkktdungquat05","Lê Anh Trà","Giám đốc - Trung tâm Kỹ thuật quan trắc môi trường"],["ioc.bqlkktdungquat06","Tạ Thị An","Chuyên viên - Đại diện Ban Quản lý tại Kon Tum"],["ioc.bqlkktdungquat07","Tô Cao Sơn","Chánh Văn phòng - Ban Quản lý Cửa khẩu quốc tế Bờ Y"]]},{"u":"Thanh tra tỉnh","a":[["ioc.thanhtratinh01","Trương Quang Trọng","Thanh tra viên, Văn phòng Thanh tra tỉnh"],["ioc.thanhtratinh02","Võ Tiến Vinh","Thanh tra viên, Văn phòng Thanh tra tỉnh"]]},{"u":"Sở Công Thương","a":[["ioc.socongthuong01","Võ Duy Anh","Chuyên viên Văn phòng Sở"]]},{"u":"Sở Dân tộc và Tôn giáo","a":[["ioc.sodantoctongiao01","Huỳnh Minh Toàn","Chuyên viên Văn phòng Sở"],["ioc.sodantoctongiao02","Đinh Văn Yên","Phó phòng Dân tộc"]]},{"u":"Sở Giáo dục và Đào tạo","a":[["ioc.sogiaoducdaotao01","",""]]},{"u":"Sở Ngoại vụ","a":[["ioc.songoaivu01","Nguyễn Minh Hưng","Chuyên viên Phòng Lãnh sự - Biên giới"],["ioc.songoaivu02","Nguyễn Hữu Dũng","Chuyên viên phòng Hợp tác quốc tế"]]},{"u":"Sở Nội vụ","a":[["ioc.sonoivu01","Võ Trường Giang","Phó Chánh Văn phòng Sở"]]},{"u":"Sở Nông nghiệp và Môi trường","a":[["ioc.sonongnghiepmoitruong01","Lê Thị Kim Loan","Chuyên viên Phòng Kế hoạch, Tài chính"],["ioc.sonongnghiepmoitruong02","Huỳnh Duy Trọng","Chuyên viên Phòng Nghiệp vụ, Chi cục Thủy sản – Biển đảo"],["ioc.sonongnghiepmoitruong03","Đặng Quang Thơi","Chuyên viên Phòng Nghiệp vụ, Chi cục Thủy sản - Biển đảo"],["ioc.sonongnghiepmoitruong04","Phạm Tấn Quang","Chuyên viên Phòng Nghiệp vụ, Chi cục Thủy sản - Biển đảo"],["ioc.sonongnghiepmoitruong05","Bùi Thị Thanh Phương","Chuyên viên, Chi cục Trồng trọt, Bảo vệ thực vật và Quản lý chất lượng"],["ioc.sonongnghiepmoitruong06","Nguyễn Thị Ánh Trinh","Chuyên viên, Chi cục Phát triển nông thôn"],["ioc.sonongnghiepmoitruong07","Phạm Tuấn Anh","Chuyên viên, Chi cục Phát triển nông thôn"],["ioc.sonongnghiepmoitruong08","Lê Quốc Duẩn","Chuyên viên, Chi cục Phát triển nông thôn"],["ioc.sonongnghiepmoitruong09","Nguyễn Thị Tuyết","Chuyên viên, Chi cục Phát triển nông thôn"],["ioc.sonongnghiepmoitruong10","Phạm Tấn Kiểm","Chuyên viên, Chi cục Kiểm lâm"],["ioc.sonongnghiepmoitruong11","Nguyễn Thanh Hiền","Phó trưởng phòng Chăn nuôi, Chi cục Chăn nuôi và Thú y"],["ioc.sonongnghiepmoitruong12","Lê Thị Thanh","Phó trưởng phòng Thú y, Chi cục Chăn nuôi và Thú y"],["ioc.sonongnghiepmoitruong13","Đặng Thanh Lâm","Phó Trưởng phòng Kiểm soát ô nhiễm, Chi cục Bảo vệ môi trường"],["ioc.sonongnghiepmoitruong14","Nguyễn Thị Phượng","Chuyên viên, Chi cục Thủy lợi"]]},{"u":"Sở Tài chính","a":[["ioc.sotaichinh01","Võ Văn",""],["ioc.sotaichinh02","(Chưa có thông tin người sử dụng)",""]]},{"u":"Sở Tư pháp","a":[["ioc.sotuphap01","Trần Đức An","Chuyên viên Văn phòng Sở"],["ioc.sotuphap02","Trà Thanh Danh","Giám đốc Sở"],["ioc.sotuphap03","Phan Thị Thu","Chánh Văn phòng Sở"],["ioc.sotuphap04","Lê Hải Yến","Phó Chánh Văn phòng Sở"]]},{"u":"Sở Văn hóa, Thể thao và Du lịch","a":[["ioc.sovanhoathethaodulich01","Huỳnh Tuấn Vũ","Chuyên viên Văn phòng Sở"]]},{"u":"Sở Xây dựng","a":[["ioc.soxaydung01","Huỳnh Tấn Dũng","Nhân viên kỹ thuật"],["ioc.soxaydung02","Nguyễn Phúc Nhân","Giám đốc Sở"],["ioc.soxaydung03","Bùi Văn Cư","Phó Giám đốc Sở"],["ioc.soxaydung04","Mai Văn Hà","Phó Giám đốc Sở"],["ioc.soxaydung05","Nguyễn Đức Hương","Phó Giám đốc Sở"],["ioc.soxaydung06","Nguyễn Hữu Hồng","Phó Giám đốc Sở"],["ioc.soxaydung07","Phan Mười","Phó Giám đốc Sở"],["ioc.soxaydung08","Phạm Việt Hà","Phó Giám đốc Sở"],["ioc.soxaydung09","Trần Trung Tín","Phó Giám đốc Sở"],["ioc.soxaydung10","Võ Phiến","Phó Giám đốc Sở"],["ioc.soxaydung11","Lê Thị Thanh Nga","Chánh VP Sở"],["ioc.soxaydung12","Huỳnh Minh Đạo","Phó Chánh VP Sở"],["ioc.soxaydung13","Võ Văn Hùng","Phó Chánh VP Sở"],["ioc.soxaydung14","Nguyễn Tiến Hùng","Trường phòng Kế hoạch và Đầu tư"],["ioc.soxaydung15","Trần Công Thiện","Trưởng phòng Kinh tế và Vật liệu xây dựng"],["ioc.soxaydung16","Phạm Hoàng Việt","Trưởng phòng Quy hoạch - Kiến trúc"],["ioc.soxaydung17","Phạm Quang Thuận","Trưởng phòng Quản lý hoạt động xây dựng"],["ioc.soxaydung18","Tạ Hoàng Trưng","Trưởng phòng Quản lý nhà và Thị trường bất động sản"],["ioc.soxaydung19","Lê Nguyễn Tấn Phú","Trưởng phòng Quản lý kết cấu hạ tầng xây dựng"],["ioc.soxaydung20","Trần Thanh Khoa","Trưởng phòng Quản lý chất lượng công trình xây dựng"],["ioc.soxaydung21","Nguyễn Thị Thúy Na","Trưởng phòng Quản lý vận tải và phương tiện người lái"],["ioc.soxaydung22","Nguyễn Thị Mỹ Hạnh","Trưởng phòng An toàn giao thông"],["ioc.soxaydung23","Phan Ngọc Tuấn Anh","Phó Trưởng phòng"],["ioc.soxaydung24","Nguyễn Trà Phước","Phó Trưởng phòng"],["ioc.soxaydung25","Trần Hữu Nghĩa","Chuyên viên"],["ioc.soxaydung26","Nguyễn Ngọc Minh","Phó Trưởng phòng"],["ioc.soxaydung27","Nguyễn Quốc Huy","Chuyên viên"],["ioc.soxaydung28","Phạm Thị Thủy Tiên","Chuyên viên"],["ioc.soxaydung29","Nguyễn Bảo Tường","Chuyên viên"],["ioc.soxaydung30","Nguyễn Văn Vinh","Phó Trưởng phòng Quản lý chất lượng công trình xây dựng"],["ioc.soxaydung31","Lê Thanh Quang","Chuyên viên phòng Quản lý chất lượng công trình xây dựng"],["ioc.soxaydung32","Đỗ Quang Văn","Chuyên viên phòng Quản lý chất lượng công trình xây dựng"],["ioc.soxaydung33","Nguyễn Duy Thanh","Chuyên viên Phòng KT&VLXD"],["ioc.soxaydung34","Nguyễn Phùng Nguyễn","Chuyên viên, Phòng An toàn giao thông"],["ioc.soxaydung35","Nguyễn Công Duy","Phó Trưởng phòng Quản lý vận tải và phương tiện người lái"],["ioc.soxaydung36","Trần Văn Trị","Phòng Quản lý KCHT xây dựng"],["ioc.soxaydung37","Nguyễn Tấn Danh","Chuyên viên phòng Quản lý HĐXD"]]},{"u":"Sở Y tế","a":[["ioc.soyte01","Đặng Trần Huân","Chuyên viên Phòng Tổ chức - Hành chính"],["ioc.soyte02","Võ Văn Thanh","Giám đốc"],["ioc.soyte03","Nguyễn Hoàng Hải","Phó Giám đốc"],["ioc.soyte04","Phan Minh Đan","Phó Giám đốc"],["ioc.soyte05","Bùi Văn Tiến","Phó Giám đốc"],["ioc.soyte06","Đỗ Ngọc Hòa","Phó Giám đốc"],["ioc.soyte07","Nguyễn Văn Sang","Phó Giám đốc"],["ioc.soyte08","Trịnh Tuấn Sỹ","Trưởng phòng TCHC"],["ioc.soyte09","Lê Thị Thanh Hoa","Phó Trưởng phòng TCHC"],["ioc.soyte10","Nguyễn Thị Thanh Hậu","Phó Trưởng phòng TCHC"],["ioc.soyte11","Vương Thị Hạnh","Chuyên viên"],["ioc.soyte12","Phạm Ngọc Huy","Chuyên viên"],["ioc.soyte13","Nguyễn Thị Mai Trinh","Chuyên viên"],["ioc.soyte14","Hà Thị Phương Thanh","Chuyên viên"],["ioc.soyte15","Nguyễn Thị Như Hiếu","Chuyên viên"],["ioc.soyte16","Hoàng Minh Trí","Chuyên viên"],["ioc.soyte17","Nguyễn Cao Nghĩa","Trưởng phòng KHTC"],["ioc.soyte18","Trần Duy Hòa","Phó Trưởng phòng KHTC"],["ioc.soyte19","Cao Thị Ngọc Phương","Kế toán trưởng"],["ioc.soyte20","Hà Văn Hương","Kế toán viên"],["ioc.soyte21","Bùi Đức Nhiên","Kế toán viên"],["ioc.soyte22","Lê Thị Thu Hiền","Chuyên viên"],["ioc.soyte23","Tống Phước Long","Chuyên viên"],["ioc.soyte24","Bùi Thị Thảo Lai","Chuyên viên"],["ioc.soyte25","Nguyễn Tiến Tịnh","Chuyên viên"],["ioc.soyte26","Bùi Thị Bích Vân","Chuyên viên"],["ioc.soyte27","Lê Thị Hằng","Kế toán viên"],["ioc.soyte28","Võ Văn Văn","Trưởng phòng NVY"],["ioc.soyte29","Đinh Thị Ngân Hà","Chuyên viên"],["ioc.soyte30","Nguyễn Thị Xuân Duyên","Chuyên viên"],["ioc.soyte31","Đồng Văn Hiếu","Chuyên viên"],["ioc.soyte32","Nguyễn Thành Phương","Chuyên viên"],["ioc.soyte33","Nguyễn Công Hiếu","Chuyên viên"],["ioc.soyte34","Nguyễn Công Thành","Chuyên viên"],["ioc.soyte35","Nguyễn Hải Yến","Chuyên viên"],["ioc.soyte36","Trần Thị Phượng","Phó Trưởng phòng NVD"],["ioc.soyte37","Trịnh Nữ Phi Ưng","Chuyên viên"],["ioc.soyte38","Nguyễn Cần Duy","Chuyên viên"],["ioc.soyte39","Bùi Thị Hồng Lê","Phó Trưởng phòng Dân số"],["ioc.soyte40","Nguyễn Tám","Chuyên viên"],["ioc.soyte41","Đinh Thị Hiền","Chuyên viên"],["ioc.soyte42","Nguyễn Anh Đức","Chuyên viên"],["ioc.soyte43","Châu Thị Bích Hạnh","Chuyên viên"],["ioc.soyte44","Nguyễn Thị Ái Ly","Chuyên viên"],["ioc.soyte45","Phan Thị Mỹ","Chuyên viên"],["ioc.soyte46","Phạm Thị Hương","Trưởng phòng CSXH"],["ioc.soyte47","Nguyễn Thị Hòa","Phó Phòng CSXH"],["ioc.soyte48","Trần Thị Ái Liên","Chuyên viên"],["ioc.soyte49","Đỗ Thị Kim Tuyết","Chuyên viên"],["ioc.soyte50","Bùi Tá Trương Duyên","Chuyên viên"],["ioc.soyte51","Trịnh Văn Huy","Chuyên viên"],["ioc.soyte52","Nguyễn Thị Thanh Bình","Chuyên viên"],["ioc.soyte53","Lý Trần Quốc Hương","Chuyên viên"],["ioc.soyte54","Thái Nguyễn Ngọc My","Chuyên viên"],["ioc.soyte55","Chi cục An toàn thực phẩm","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte56","Bệnh viện Đa khoa tỉnh Quảng Ngãi","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte57","Bệnh viện Đa khoa tỉnh Quảng Ngãi 2","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte58","Bệnh viện Đa khoa khu vực Đặng Thùy Trâm","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte59","Bệnh viện Đa khoa khu vực Ngọc Hồi","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte60","Bệnh viện Sản - Nhi tỉnh Quảng Ngãi","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte61","Bệnh viện Lao và Bệnh phổi tỉnh Quảng Ngãi","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte62","Bệnh viện Tâm thần tỉnh Quảng Ngãi","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte63","Bệnh viện Y học cổ truyền tỉnh Quảng Ngãi","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte64","Bệnh viện Y dược cổ truyền - Phục hồi chức năng Kon Tum","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte65","Bệnh viện Nội tiết tỉnh Quảng Ngãi","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte66","Trung tâm Mắt tỉnh Quảng Ngãi","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte67","Trung tâm Điều trị và Nuôi dưỡng người bệnh tâm thần Kon Tum","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte68","Trung tâm Kiểm soát bệnh tật tỉnh Quảng Ngãi","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte69","Trung tâm Kiểm nghiệm thuốc, mỹ phẩm, thực phẩm tỉnh Quảng Ngãi","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte70","Trung tâm Pháp y tỉnh Quảng Ngãi","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte71","Trung tâm Giám định y khoa tỉnh Quảng Ngãi","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte72","Trường Cao đẳng Y tế Đặng Thùy Trâm","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte73","Trung tâm Công tác xã hội và Bảo trợ trẻ em","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte74","Trung tâm Công tác xã hội Kon Tum","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte75","Bệnh viện Đa khoa khu vực Quảng Ngãi","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte76","Bệnh viện Đa khoa khu vực Mộ Đức","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte77","Bệnh viện Đa khoa khu vực Nghĩa Hành","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte78","Bệnh viện Đa khoa khu vực Tư Nghĩa","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte79","Bệnh viện Đa khoa khu vực Sơn Tịnh","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte80","Bệnh viện Đa khoa khu vực Bình Sơn","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte81","Bệnh viện Đa khoa khu vực Minh Long","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte82","Bệnh viện Đa khoa khu vực Ba Tơ","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte83","Bệnh viện Đa khoa khu vực Sơn Hà","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte84","Bệnh viện Đa khoa khu vực Sơn Tây","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte85","Bệnh viện Đa khoa khu vực Trà Bồng","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte86","Trung tâm Y tế Quân Dân y đặc khu Lý Sơn","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte87","Bệnh viện Đa khoa khu vực Đăk Hà","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte88","Bệnh viện Đa khoa khu vực Đăk Tô","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte89","Bệnh viện Đa khoa khu vực Đăk Glei","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte90","Bệnh viện Đa khoa khu vực Sa Thầy","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte91","Bệnh viện Đa khoa khu vực Kon Rẫy","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte92","Bệnh viện Đa khoa khu vực Măng Đen","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte93","Bệnh viện Đa khoa khu vực Tu Mơ Rông","Đơn vị trực thuộc Sở Y tế"],["ioc.soyte94","Bệnh viện Đa khoa khu vực Ia H’Drai","Đơn vị trực thuộc Sở Y tế"]]},{"u":"Công an tỉnh Quảng Ngãi","a":[["ioc.congantinh01","Lương Quốc Khánh","Đội trưởng, Phòng Tham mưu"],["170 tài khoản","",""]]}];
+    const root=document.getElementById('ioc-demo-flow');
+    const modal=root.querySelector('.account-modal');
+    const search=modal.querySelector('.account-search');
+    const list=modal.querySelector('.account-unit-list');
+    const detail=modal.querySelector('.account-detail');
+    const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
+    const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
+    let current=null;
+    // Mật khẩu mặc định do người trình chiếu tự nhập (lưu ở trình duyệt máy đó, không nằm trong slide), hiện ở từng tài khoản.
+    const PW_KEY='ioc-deck-province-pw';
+    const pwInput=modal.querySelector('.account-pw-input');
+    let pw='';try{pw=localStorage.getItem(PW_KEY)||'';}catch(e){}
+    pwInput.value=pw;
+    const copy=(text,btn)=>{
+      const label=btn.dataset.label||(btn.dataset.label=btn.textContent);
+      const done=()=>{btn.textContent='Đã chép';setTimeout(()=>{btn.textContent=label;},1400);};
+      const fallback=()=>{const t=el('textarea');t.value=text;modal.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){}t.remove();};
+      if(navigator.clipboard)navigator.clipboard.writeText(text).then(done,fallback);else fallback();
+    };
+    function showUnit(group,query){
+      current=group;
+      list.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b._group===group)));
+      detail.replaceChildren();
+      if(!group){detail.appendChild(el('p','account-empty','Chọn một đơn vị ở bên trái.'));return;}
+      detail.appendChild(el('h3','',group.u));
+      const q=fold(query);
+      const rows=group.a.filter(a=>!q||fold(group.u).includes(q)||fold(a[0]+' '+a[1]).includes(q));
+      const ul=el('ul','account-list');
+      (rows.length?rows:group.a).forEach(([user,name,title])=>{
+        const li=el('li'),box=el('div');
+        box.appendChild(el('span','account-user',user));
+        const who=[name,title].filter(Boolean).join(' · ');
+        if(who)box.appendChild(el('span','account-who',who));
+        if(pw)box.appendChild(el('span','account-pass','Mật khẩu: '+pw));
+        const btn=el('button','account-copy','Chép');btn.type='button';btn.setAttribute('aria-label','Chép tài khoản '+user);
+        btn.addEventListener('click',()=>copy(user,btn));
+        const actions=el('div','account-actions');actions.appendChild(btn);
+        if(pw){const pwBtn=el('button','account-copy','Chép MK');pwBtn.type='button';pwBtn.setAttribute('aria-label','Chép mật khẩu mặc định');pwBtn.addEventListener('click',()=>copy(pw,pwBtn));actions.appendChild(pwBtn);}
+        li.append(box,actions);ul.appendChild(li);
+      });
+      detail.appendChild(ul);
+    }
+    function render(){
+      const q=fold(search.value.trim());
+      list.replaceChildren();
+      const hits=DATA.filter(g=>!q||fold(g.u).includes(q)||g.a.some(a=>fold(a[0]+' '+a[1]).includes(q)));
+      hits.forEach(g=>{
+        const li=el('li'),b=el('button');b.type='button';b._group=g;
+        b.append(el('span','',g.u),el('span','account-count',String(g.a.length)));
+        b.setAttribute('aria-pressed',String(g===current));
+        b.addEventListener('click',()=>showUnit(g,search.value.trim()));
+        li.appendChild(b);list.appendChild(li);
+      });
+      if(!hits.length){list.appendChild(el('li','account-empty','Không thấy đơn vị phù hợp.'));showUnit(null);return;}
+      if(q&&(hits.length===1||!hits.includes(current)))showUnit(hits[0],search.value.trim());
+      else if(current)showUnit(current,search.value.trim());
+      else showUnit(null);
+    }
+    search.addEventListener('input',render);
+    const setPw=value=>{const had=!!pw;pw=value;try{pw?localStorage.setItem(PW_KEY,pw):localStorage.removeItem(PW_KEY);}catch(e){}if(current)showUnit(current,search.value.trim());};
+    pwInput.addEventListener('input',()=>setPw(pwInput.value));
+    modal.querySelector('.account-pw-clear').addEventListener('click',()=>{pwInput.value='';setPw('');pwInput.focus();});
+    search.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=list.querySelector('button');if(b)b.click();}});
+    // Phím trong hộp không lật slide; Esc đóng hộp ngay (ô tìm kiếm không nuốt mất phím Esc).
+    modal.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();modal.close();return;}e.stopPropagation();});
+    modal.querySelector('.account-close').addEventListener('click',()=>modal.close());
+    modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});
+    root.querySelector('.account-btn').addEventListener('click',()=>{render();modal.showModal();search.focus();search.select();});
+  })();
+</script>
 </body>
 </html>
